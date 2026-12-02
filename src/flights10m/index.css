@@ -65,6 +65,18 @@
   margin-top: 4px;
 }
 
+.show-unfiltered {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.show-unfiltered input {
+  margin: 0;
+}
+
 /* align-items: stretch makes the table column as tall as the charts. */
 .dashboard-views {
   display: flex;

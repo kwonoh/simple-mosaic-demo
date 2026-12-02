@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { ClauseSource, MosaicClient } from "@uwdata/mosaic-core";
 import * as vg from "@uwdata/vgplot";
 import { registerBrushes, type Brushes } from "./brushes";
@@ -21,9 +22,22 @@ const CHARTS = [
   ["distance", "Flight Distance (miles)"],
 ] as const;
 
-const histogram = (table: string, selection: vg.Selection, field: string, label: string) =>
+// Hide by filtering to no rows rather than rebuilding the charts, which would
+// drop the brushes.
+const setUnfilteredShown = (hide: vg.Selection, source: object, shown: boolean) => {
+  if (shown) hide.reset();
+  else hide.update({ source, fields: [], value: true, predicate: vg.literal(false) });
+};
+
+const histogram = (
+  table: string,
+  selection: vg.Selection,
+  hideUnfiltered: vg.Selection,
+  field: string,
+  label: string,
+) =>
   vg.plot(
-    vg.rectY(vg.from(table), {
+    vg.rectY(vg.from(table, { filterBy: hideUnfiltered }), {
       x: vg.bin(field),
       y: vg.count(),
       fill: "dimgrey",
@@ -46,8 +60,14 @@ const histogram = (table: string, selection: vg.Selection, field: string, label:
   ) as PlotElement;
 
 export const Histograms = ({ table, selection, brushes }: Props) => {
+  const [showUnfiltered, setShowUnfiltered] = useState(true);
+  const [hideUnfiltered] = useState(() => vg.Selection.single());
+  const [hideSource] = useState(() => ({}));
+
   const mount = useMosaicView(() => {
-    const plots = CHARTS.map(([field, label]) => histogram(table, selection, field, label));
+    const plots = CHARTS.map(([field, label]) =>
+      histogram(table, selection, hideUnfiltered, field, label),
+    );
     const unregister = registerBrushes(
       brushes,
       CHARTS.map(([field], i) => [field, plots[i].value.interactors[0]]),
@@ -63,7 +83,22 @@ export const Histograms = ({ table, selection, brushes }: Props) => {
         );
       },
     };
-  }, [table, selection, brushes]);
+  }, [table, selection, hideUnfiltered, brushes]);
 
-  return <div ref={mount} />;
+  return (
+    <div>
+      <div ref={mount} />
+      <label className="show-unfiltered">
+        <input
+          type="checkbox"
+          checked={showUnfiltered}
+          onChange={(e) => {
+            setShowUnfiltered(e.target.checked);
+            setUnfilteredShown(hideUnfiltered, hideSource, e.target.checked);
+          }}
+        />
+        Show unfiltered
+      </label>
+    </div>
+  );
 };

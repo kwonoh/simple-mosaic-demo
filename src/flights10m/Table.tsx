@@ -20,7 +20,7 @@ export const Table = ({ table, selection }: Props) => {
       filterBy: selection,
       columns: ["date", "time", "dep_delay", "delay", "distance"],
       format: { time: formatHour },
-      width: 560,
+      width: 360,
     });
     vg.coordinator().connect(client);
     return {

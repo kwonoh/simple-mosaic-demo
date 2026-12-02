@@ -2,6 +2,10 @@
   padding: 16px;
 }
 
+.flights h2 {
+  margin: 0 0 8px;
+}
+
 .flights-error {
   color: var(--error);
 }

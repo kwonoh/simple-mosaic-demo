@@ -23,6 +23,13 @@ const CHARTS = [
 
 const histogram = (table: string, selection: vg.Selection, field: string, label: string) =>
   vg.plot(
+    vg.rectY(vg.from(table), {
+      x: vg.bin(field),
+      y: vg.count(),
+      fill: "dimgrey",
+      insetLeft: 0.5,
+      insetRight: 0.5,
+    }),
     vg.rectY(vg.from(table, { filterBy: selection }), {
       x: vg.bin(field),
       y: vg.count(),

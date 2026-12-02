@@ -1,0 +1,20 @@
+:root {
+  /* Dark native controls (select, scrollbars) too. */
+  color-scheme: dark;
+
+  --bg: #121417;
+  --surface: #1b1e23;
+  --border: #2e333a;
+  --text: #e3e6ea;
+  --text-muted: #9aa1aa;
+  --accent: #6fa8dc;
+  --accent-strong: #4682b4; /* steelblue, the chart bar color */
+  --error: #ff6b6b;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}

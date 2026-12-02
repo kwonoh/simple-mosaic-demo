@@ -1,0 +1,133 @@
+.flights {
+  padding: 16px;
+}
+
+.flights-error {
+  color: var(--error);
+}
+
+.backend-select {
+  display: block;
+  margin: 8px 0;
+}
+
+.count {
+  margin: 8px 0 16px;
+}
+
+.count-pending {
+  color: var(--text-muted);
+}
+
+.preset-bar {
+  margin: 8px 0;
+  max-width: 760px;
+}
+
+.preset-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin: 4px 0;
+}
+
+.preset-group-label {
+  width: 90px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.button {
+  padding: 3px 8px;
+  border: 1px solid var(--accent-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.button:hover {
+  background: var(--surface);
+}
+
+.button[aria-pressed="true"] {
+  background: var(--accent-strong);
+  color: white;
+}
+
+.preset-clear {
+  margin-top: 4px;
+}
+
+/* align-items: stretch makes the table column as tall as the charts. */
+.dashboard-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.table {
+  width: 560px;
+  display: flex;
+  flex-direction: column;
+}
+
+.table h3 {
+  margin: 0 0 4px;
+}
+
+.table-note {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* flex-basis 0 so the table doesn't grow the row; min-height for when it
+   wraps below the charts. */
+.table-host {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 300px;
+}
+
+/* The mosaic Table sets an inline max-height from its `height` option;
+   override it so the table fills the host instead. */
+.table-host > * {
+  position: absolute;
+  inset: 0;
+  max-height: none !important;
+}
+
+/* The mosaic Table renders an unstyled <table>. */
+.table-host table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-host th,
+.table-host td {
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-host thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.table-host tbody tr:hover {
+  background: var(--surface);
+}
+
+/* Charts: Observable Plot draws axes and labels in currentColor, and uses
+   --plot-background for text halos and the like. */
+.dashboard-views svg {
+  --plot-background: var(--bg);
+}
